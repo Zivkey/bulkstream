@@ -127,7 +127,7 @@ export default function PortsAndTerminals() {
           bg: #1B2F36, padding: 15rem 0 10rem
           40% card | 19.333% spacer | 40% card
       ═══════════════════════════════════════════════ */}
-      <section style={{ backgroundColor: "#1B2F36", padding: "15rem 0 10rem" }}>
+      <section className="section-pad" style={{ backgroundColor: "#1B2F36", padding: "15rem 0 10rem" }}>
         <div
           className="services-grid"
           style={{
@@ -299,6 +299,7 @@ export default function PortsAndTerminals() {
           bg: #F0EFEA, min-height: 70vh, padding: 8rem 0
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#F0EFEA",
           minHeight: "70vh",
@@ -344,7 +345,7 @@ export default function PortsAndTerminals() {
           bg: #1B2F36, padding: 8rem 0
           Three rows each with image + text columns
       ═══════════════════════════════════════════════ */}
-      <section style={{ backgroundColor: "#1B2F36", padding: "8rem 0" }}>
+      <section className="section-pad" style={{ backgroundColor: "#1B2F36", padding: "8rem 0" }}>
         <div
           style={{
             maxWidth: "960px",
@@ -355,6 +356,7 @@ export default function PortsAndTerminals() {
           {advantageRows.map((row, i) => (
             <div
               key={row.heading}
+              className="advantage-row"
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -365,6 +367,7 @@ export default function PortsAndTerminals() {
             >
               {/* Image column */}
               <div
+                className="advantage-img"
                 style={{
                   flex: `0 0 ${row.imageWidth}%`,
                   maxWidth: `${row.imageWidth}%`,
@@ -381,6 +384,7 @@ export default function PortsAndTerminals() {
 
               {/* Text column */}
               <div
+                className="advantage-text"
                 style={{
                   flex: `0 0 ${row.textWidth}%`,
                   maxWidth: `${row.textWidth}%`,

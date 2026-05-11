@@ -173,28 +173,164 @@ p {
   }
 }
 
+/* Hero background image — always fill, never shrink */
+.hero-bg img {
+  object-position: center right;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+
+/* ─── Mobile (max-width: 767px) ─── */
 @media (max-width: 767px) {
+  /* Hero: center image so nothing gets cut off */
+  .hero-bg img {
+    object-position: center center !important;
+  }
+  /* Typography scale-down */
+  h1 { font-size: 44px !important; line-height: 50px !important; }
+  h2 { font-size: 28px !important; line-height: 1.3 !important; }
+  h3 { font-size: 22px !important; line-height: 1.3 !important; }
+  h4 { font-size: 20px !important; line-height: 1.3 !important; }
+
+  .hero-h1 {
+    font-size: 44px !important;
+    line-height: 50px !important;
+  }
+
+  /* Reduce large section padding on mobile (applied by section-pad class) */
+  .section-pad {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  /* All images responsive — skip fill images (position:absolute) */
+  img:not([style*="position: absolute"]) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* ── Services / Ports cards ── */
   .services-grid {
     flex-direction: column !important;
   }
   .services-card {
     flex: 0 0 100% !important;
     max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
   .services-spacer {
-    display: none;
+    display: none !important;
   }
+
+  /* ── Homepage: supply chain ── */
   .supply-chain-image {
     padding-right: 0 !important;
     margin-bottom: 24px;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
   .supply-chain-text {
     border-left: none !important;
-    padding-left: 0 !important;
+    padding: 2rem 0 !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  .supply-chain-text.arrow-right::after {
+    display: none !important;
+  }
+
+  /* ── Homepage: delivering section ── */
+  .delivering-text {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    margin-bottom: 24px;
   }
   .delivering-image {
-    order: -1;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
+
+  /* ── About Us: two-column intro ── */
+  .about-two-col {
+    flex-direction: column !important;
+  }
+  .about-two-col > div {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* ── About Us: accreditation grid ── */
+  .accreditation-grid {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+  }
+  .accreditation-item {
+    flex: 0 0 calc(50% - 10px) !important;
+    max-width: calc(50% - 10px) !important;
+  }
+
+  /* ── Ports: advantage rows (for ocean carriers etc.) ── */
+  .advantage-row {
+    flex-direction: column !important;
+  }
+  .advantage-img {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-bottom: 20px;
+  }
+  .advantage-text {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* ── Thought Leaders grid ── */
+  .thought-leaders-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Logistics intro 2-col ── */
+  .logistics-text-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    margin-bottom: 32px;
+  }
+  .logistics-img-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* ── Impact: multi-col sections ── */
+  .impact-cards-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+  }
+  .impact-spacer {
+    display: none !important;
+  }
+
+  /* ── Contacts: 4-col → 1-col ── */
+  .contacts-grid {
+    flex-direction: column !important;
+  }
+  .contacts-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 40px 0 !important;
+  }
+
+  /* ── Footer ── */
   .footer-left {
     flex: 0 0 100% !important;
     max-width: 100% !important;
@@ -205,29 +341,63 @@ p {
     flex: 0 0 50% !important;
     max-width: 50% !important;
   }
-  .contacts-grid {
-    flex-direction: column !important;
-  }
-  .contacts-col {
-    flex: 0 0 100% !important;
+
+  /* ── Team paragraph max-width ── */
+  .team-intro-text {
     max-width: 100% !important;
-    margin: 0 0 40px 0 !important;
   }
-  .about-two-col {
-    flex-direction: column !important;
-  }
-  .about-two-col > div {
-    flex: 0 0 100% !important;
+
+  /* ── Prevent horizontal overflow ── */
+  .overflow-guard {
+    overflow-x: hidden !important;
     max-width: 100% !important;
+  }
+
+  /* ── Inner container padding: reduce 40px → 20px on mobile ── */
+  /* Applied via section-pad > first-child div pattern and direct class */
+  .inner-wrap,
+  .section-pad > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* ── Header container padding ── */
+  header > div,
+  header nav > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* ── Header portal button: wrap text ── */
+  header a[href*="portal"] {
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    max-width: 160px !important;
+  }
+
+  /* ── Mobile navigation padding ── */
+  .mobile-menu {
+    padding-left: 0 !important;
     padding-right: 0 !important;
   }
+
+  /* ── Supply chain section: ensure flex-wrap ── */
+  .supply-chain-text,
+  .supply-chain-image {
+    width: 100% !important;
+  }
+}
+
+/* ─── Tablet (768px–1024px) ─── */
+@media (max-width: 1024px) and (min-width: 768px) {
   .hero-h1 {
     font-size: 54px !important;
     line-height: 58px !important;
   }
-}
 
-@media (max-width: 1024px) and (min-width: 768px) {
+  /* ── Footer ── */
   .footer-left {
     flex: 0 0 100% !important;
     max-width: 100% !important;
@@ -237,5 +407,24 @@ p {
   .footer-nav-col {
     flex: 0 0 25% !important;
     max-width: 25% !important;
+  }
+
+  /* ── Accreditation: 4-col → 2-col on tablet ── */
+  .accreditation-item {
+    flex: 0 0 calc(50% - 10px) !important;
+    max-width: calc(50% - 10px) !important;
+  }
+
+  /* ── Advantage rows stay side-by-side but reduce padding ── */
+  .advantage-text {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  /* ── Contacts: 4-col → 2-col on tablet ── */
+  .contacts-col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    margin-bottom: 32px !important;
   }
 }

@@ -50,6 +50,7 @@ export default function ThoughtLeaders() {
           }}
         />
         <div
+          className="inner-wrap"
           style={{
             position: "relative",
             zIndex: 2,
@@ -60,6 +61,7 @@ export default function ThoughtLeaders() {
           }}
         >
           <h1
+            className="hero-h1"
             style={{
               fontFamily: "var(--font-red-hat-display), sans-serif",
               fontSize: "64px",
@@ -76,9 +78,10 @@ export default function ThoughtLeaders() {
       </section>
 
       {/* Posts grid */}
-      <section style={{ backgroundColor: "#FFFFFF", padding: "7em 0" }}>
+      <section className="section-pad" style={{ backgroundColor: "#FFFFFF", padding: "7em 0" }}>
         <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 40px" }}>
           <div
+            className="thought-leaders-grid"
             style={{ display: "grid", gap: "30px", gridTemplateColumns: "repeat(2, 1fr)" }}
           >
             {articles.map((article) => (

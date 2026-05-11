@@ -60,7 +60,7 @@ export default function Logistics() {
       heroPadding="6rem 0"
     >
       {/* STATS IMAGE */}
-      <section style={{ backgroundColor: "#1B2F36", padding: "8rem 0" }}>
+      <section className="section-pad" style={{ backgroundColor: "#1B2F36", padding: "8rem 0" }}>
         <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 40px" }}>
           <Image
             src="/images/logistics-stats.png"
@@ -74,6 +74,7 @@ export default function Logistics() {
 
       {/* INTRO TEXT + INFRA IMAGE — bg: #F0EFEA */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#F0EFEA",
           minHeight: "70vh",
@@ -93,7 +94,7 @@ export default function Logistics() {
             width: "100%",
           }}
         >
-          <div style={{ flex: "0 0 50%", maxWidth: "50%", paddingRight: "3rem" }}>
+          <div className="logistics-text-col" style={{ flex: "0 0 50%", maxWidth: "50%", paddingRight: "3rem" }}>
             <h2
               style={{
                 fontFamily: "var(--font-red-hat-display), sans-serif",
@@ -110,6 +111,7 @@ export default function Logistics() {
             </h2>
           </div>
           <div
+            className="logistics-img-col"
             style={{
               flex: "0 0 50%",
               maxWidth: "50%",
@@ -132,6 +134,7 @@ export default function Logistics() {
       {services.map((svc, i) => (
         <section
           key={svc.title}
+          className="section-pad"
           style={{
             backgroundColor: "#1B2F36",
             padding: i === 0 ? "4rem 0 4rem" : "0 0 4rem",

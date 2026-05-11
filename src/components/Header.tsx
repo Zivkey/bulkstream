@@ -44,13 +44,14 @@ export default function Header() {
         zIndex: 50,
       }}
     >
-      {/* Portal button — right-aligned, floating over hero, white border */}
+      {/* Portal button */}
       <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 40px" }}>
         <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: "14px" }}>
           <a
             href="https://portal.bulkstream.com/"
             target="_blank"
             rel="noopener noreferrer"
+            className="portal-btn"
             style={{
               backgroundColor: "#1B2F36",
               color: "#FFFFFF",
@@ -71,7 +72,6 @@ export default function Header() {
             Client Cargo Management Portal
           </a>
         </div>
-
       </div>
 
       {/* Main navigation bar */}
@@ -87,145 +87,138 @@ export default function Header() {
             minHeight: "72px",
           }}
         >
-        {/* Logo — width: 30% of container */}
-        <Link href="/" style={{ display: "flex", alignItems: "center", width: "30%" }}>
-          <Image
-            src="/images/logo.png"
-            alt="Bulkstream"
-            width={260}
-            height={41}
-            priority
-            style={{ width: "80%", height: "auto", maxWidth: "208px" }}
-          />
-        </Link>
+          {/* Logo */}
+          <Link href="/" className="nav-logo-link" style={{ display: "flex", alignItems: "center" }}>
+            <Image
+              src="/images/logo.png"
+              alt="Bulkstream"
+              width={260}
+              height={41}
+              priority
+              className="nav-logo"
+              style={{ height: "auto" }}
+            />
+          </Link>
 
-        {/* Desktop nav — hidden on mobile */}
-        <ul
-          className="desktop-nav"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            listStyle: "none",
-            margin: 0,
-            padding: 0,
-          }}
-        >
-          {navItems.map((item) => (
-            <li
-              key={item.label}
-              className="nav-item"
-              style={{ position: "relative" }}
-            >
-              <Link
-                href={item.href}
-                style={{
-                  color: "#FFFFFF",
-                  fontFamily: "var(--font-red-hat-display), sans-serif",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  padding: "24px 10px",
-                  display: "block",
-                  whiteSpace: "nowrap",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "#90BEB5";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "#FFFFFF";
-                }}
-              >
-                {item.label}
-                {item.children && (
-                  <span style={{ marginLeft: "4px", fontSize: "9px", verticalAlign: "middle" }}>▾</span>
-                )}
-              </Link>
-
-              {item.children && (
-                <ul
-                  className="nav-dropdown"
+          {/* Desktop nav */}
+          <ul
+            className="desktop-nav"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+            }}
+          >
+            {navItems.map((item) => (
+              <li key={item.label} className="nav-item" style={{ position: "relative" }}>
+                <Link
+                  href={item.href}
                   style={{
-                    position: "absolute",
-                    top: "calc(100% - 24px)",
-                    left: 0,
-                    backgroundColor: "#FFFFFF",
-                    minWidth: "180px",
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                    listStyle: "none",
-                    padding: "8px 0",
-                    zIndex: 100,
+                    color: "#FFFFFF",
+                    fontFamily: "var(--font-red-hat-display), sans-serif",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    padding: "24px 10px",
+                    display: "block",
+                    whiteSpace: "nowrap",
+                    transition: "color 0.2s",
                   }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#90BEB5"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#FFFFFF"; }}
                 >
-                  {item.children.map((child) => (
-                    <li key={child.label}>
-                      <Link
-                        href={child.href}
-                        style={{
-                          color: "#1B2F36",
-                          fontFamily: "var(--font-poppins), sans-serif",
-                          fontSize: "13px",
-                          fontWeight: 400,
-                          padding: "10px 18px",
-                          display: "block",
-                          transition: "color 0.2s, background-color 0.2s",
-                        }}
-                        onMouseEnter={(e) => {
-                          const el = e.currentTarget as HTMLElement;
-                          el.style.color = "#90BEB5";
-                          el.style.backgroundColor = "#f8f8f8";
-                        }}
-                        onMouseLeave={(e) => {
-                          const el = e.currentTarget as HTMLElement;
-                          el.style.color = "#1B2F36";
-                          el.style.backgroundColor = "transparent";
-                        }}
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+                  {item.label}
+                  {item.children && (
+                    <span style={{ marginLeft: "4px", fontSize: "9px", verticalAlign: "middle" }}>▾</span>
+                  )}
+                </Link>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="mobile-toggle"
-          style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: "8px",
-            color: "#FFFFFF",
-          }}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-            </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
-            </svg>
-          )}
-        </button>
+                {item.children && (
+                  <ul
+                    className="nav-dropdown"
+                    style={{
+                      position: "absolute",
+                      top: "calc(100% - 24px)",
+                      left: 0,
+                      backgroundColor: "#FFFFFF",
+                      minWidth: "180px",
+                      boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                      listStyle: "none",
+                      padding: "8px 0",
+                      zIndex: 100,
+                    }}
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.label}>
+                        <Link
+                          href={child.href}
+                          style={{
+                            color: "#1B2F36",
+                            fontFamily: "var(--font-poppins), sans-serif",
+                            fontSize: "13px",
+                            fontWeight: 400,
+                            padding: "10px 18px",
+                            display: "block",
+                            transition: "color 0.2s, background-color 0.2s",
+                          }}
+                          onMouseEnter={(e) => {
+                            const el = e.currentTarget as HTMLElement;
+                            el.style.color = "#90BEB5";
+                            el.style.backgroundColor = "#f8f8f8";
+                          }}
+                          onMouseLeave={(e) => {
+                            const el = e.currentTarget as HTMLElement;
+                            el.style.color = "#1B2F36";
+                            el.style.backgroundColor = "transparent";
+                          }}
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {/* Animated hamburger button */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="mobile-toggle"
+            aria-label="Toggle menu"
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: "8px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "5px",
+              width: "36px",
+              height: "36px",
+            }}
+          >
+            <span className={`burger-bar bar1 ${mobileOpen ? "open" : ""}`} />
+            <span className={`burger-bar bar2 ${mobileOpen ? "open" : ""}`} />
+            <span className={`burger-bar bar3 ${mobileOpen ? "open" : ""}`} />
+          </button>
         </div>
       </nav>
 
-      {/* Mobile dropdown menu */}
+      {/* Mobile menu — slides down over hero */}
       {mobileOpen && (
-        <div
-          className="mobile-menu"
-          style={{
-            backgroundColor: "#1B2F36",
-            paddingTop: "40px",
-            paddingBottom: "20px",
-          }}
-        >
+        <div className="mobile-menu" style={{
+          backgroundColor: "#1B2F36",
+          position: "absolute",
+          top: "100%",
+          left: 0,
+          right: 0,
+          zIndex: 100,
+        }}>
           {navItems.map((item) => (
             <div key={item.label}>
               <div
@@ -243,10 +236,9 @@ export default function Header() {
                     fontFamily: "var(--font-red-hat-display), sans-serif",
                     fontSize: "15px",
                     fontWeight: 600,
-                    padding: "14px 24px",
+                    padding: "16px 24px",
                     flex: 1,
                     display: "block",
-                    textAlign: "center",
                   }}
                   onClick={() => !item.children && setMobileOpen(false)}
                 >
@@ -254,24 +246,27 @@ export default function Header() {
                 </Link>
                 {item.children && (
                   <button
-                    onClick={() =>
-                      setOpenDropdown(openDropdown === item.label ? null : item.label)
-                    }
+                    onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
                     style={{
                       background: "none",
                       border: "none",
                       cursor: "pointer",
-                      padding: "14px 24px",
-                      color: "#FFFFFF",
-                      fontSize: "12px",
+                      padding: "16px 24px",
+                      color: "#90BEB5",
+                      fontSize: "14px",
+                      transition: "transform 0.3s",
+                      transform: openDropdown === item.label ? "rotate(180deg)" : "rotate(0deg)",
                     }}
                   >
-                    {openDropdown === item.label ? "▲" : "▼"}
+                    ▼
                   </button>
                 )}
               </div>
-              {item.children && openDropdown === item.label && (
-                <div style={{ backgroundColor: "rgba(0,0,0,0.2)" }}>
+
+              {item.children && (
+                <div
+                  className={`mobile-sub ${openDropdown === item.label ? "open" : ""}`}
+                >
                   {item.children.map((child) => (
                     <Link
                       key={child.label}
@@ -284,7 +279,6 @@ export default function Header() {
                         padding: "12px 40px",
                         display: "block",
                         borderBottom: "1px solid rgba(255,255,255,0.05)",
-                        textAlign: "center",
                       }}
                       onClick={() => setMobileOpen(false)}
                     >
@@ -299,27 +293,74 @@ export default function Header() {
       )}
 
       <style>{`
-        .desktop-nav {
-          display: flex;
+        /* Desktop nav */
+        .desktop-nav { display: flex; }
+        .mobile-toggle { display: none; }
+
+        /* Desktop dropdown — smooth fade+slide */
+        .nav-dropdown {
+          visibility: hidden;
+          opacity: 0;
+          transform: translateY(6px);
+          transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+          display: block !important;
         }
-        .mobile-toggle {
-          display: none;
+        .nav-item:hover .nav-dropdown {
+          visibility: visible;
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        /* Hamburger bars */
+        .burger-bar {
+          display: block;
+          width: 22px;
+          height: 2px;
+          background-color: #FFFFFF;
+          border-radius: 2px;
+          transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+          transform-origin: center;
+        }
+        .bar1.open { transform: translateY(7px) rotate(45deg); }
+        .bar2.open { opacity: 0; transform: scaleX(0); }
+        .bar3.open { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile menu slide-down */
+        .mobile-menu {
+          animation: menuSlideDown 0.3s ease forwards;
+          overflow: hidden;
+        }
+        @keyframes menuSlideDown {
+          from { opacity: 0; transform: translateY(-12px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile sub-dropdown */
+        .mobile-sub {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.35s ease, opacity 0.35s ease;
+          opacity: 0;
+          background-color: rgba(0,0,0,0.2);
+        }
+        .mobile-sub.open {
+          max-height: 300px;
+          opacity: 1;
+        }
+
+        /* Logo size */
+        .nav-logo { width: 160px; }
+
+        /* Breakpoints */
+        @media (max-width: 1024px) {
+          .desktop-nav { display: none !important; }
+          .mobile-toggle { display: flex !important; }
         }
         @media (max-width: 767px) {
-          .desktop-nav {
-            display: none !important;
-          }
-          .mobile-toggle {
-            display: block !important;
-          }
-        }
-        @media (max-width: 1024px) and (min-width: 768px) {
-          .desktop-nav {
-            display: none !important;
-          }
-          .mobile-toggle {
-            display: block !important;
-          }
+          .desktop-nav { display: none !important; }
+          .mobile-toggle { display: flex !important; }
+          .nav-logo { width: 200px !important; }
+          .portal-btn { font-size: 11px; padding: 6px 10px; }
         }
       `}</style>
     </header>

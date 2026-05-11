@@ -23,7 +23,7 @@ export function PageHero({ title, imageSrc, imageAlt, padding = "8rem 0" }: Hero
       }}
     >
       {/* Background photo */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+      <div className="hero-bg" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         <Image
           src={imageSrc}
           alt={imageAlt}
@@ -46,6 +46,7 @@ export function PageHero({ title, imageSrc, imageAlt, padding = "8rem 0" }: Hero
       />
       {/* Hero content */}
       <div
+        className="inner-wrap"
         style={{
           position: "relative",
           zIndex: 2,

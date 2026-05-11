@@ -44,6 +44,7 @@ export default function AboutUs() {
           Two columns: left h2 (50%), right text (50%)
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "8rem 0 18rem",
@@ -141,6 +142,7 @@ export default function AboutUs() {
           Red Hat Display 28px/700, color: #1B2F36
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#F0EFEA",
           padding: "2rem 0 6rem",
@@ -177,6 +179,7 @@ export default function AboutUs() {
           "Our Team" h2, text (width 55%), then carousel
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "6rem 0",
@@ -201,6 +204,7 @@ export default function AboutUs() {
             Our Team
           </h2>
           <p
+            className="team-intro-text"
             style={{
               fontFamily: "var(--font-lato), sans-serif",
               fontWeight: 300,
@@ -240,6 +244,7 @@ export default function AboutUs() {
           4 columns, each icon has bg-color: #46555A
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "6rem 0 16rem",
@@ -264,6 +269,7 @@ export default function AboutUs() {
           </h2>
 
           <div
+            className="accreditation-grid"
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -273,6 +279,7 @@ export default function AboutUs() {
             {accreditations.map((item) => (
               <div
                 key={item.title}
+                className="accreditation-item"
                 style={{
                   flex: "0 0 calc(25% - 15px)",
                   maxWidth: "calc(25% - 15px)",

@@ -21,6 +21,7 @@ export default function Contacts() {
           Column inner: margin 0 2rem, padding-top 2rem
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "10rem 0 6rem",
@@ -254,6 +255,7 @@ export default function Contacts() {
           bg: #1B2F36, padding: 2rem 0 10rem
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "2rem 0 10rem",

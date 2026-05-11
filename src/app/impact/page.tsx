@@ -21,6 +21,7 @@ export default function Impact() {
           Left (50%): h2 heading only  |  Right (50%): subtitle + text
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           minHeight: "70vh",
@@ -41,7 +42,7 @@ export default function Impact() {
           }}
         >
           {/* Left: heading only */}
-          <div style={{ flex: "0 0 50%", maxWidth: "50%", paddingRight: "3rem" }}>
+          <div className="impact-cards-col" style={{ flex: "0 0 50%", maxWidth: "50%", paddingRight: "3rem" }}>
             <h2
               style={{
                 fontFamily: "var(--font-red-hat-display), sans-serif",
@@ -55,7 +56,7 @@ export default function Impact() {
           </div>
 
           {/* Right: subtitle + paragraph */}
-          <div style={{ flex: "0 0 50%", maxWidth: "50%" }}>
+          <div className="impact-cards-col" style={{ flex: "0 0 50%", maxWidth: "50%" }}>
             <p
               style={{
                 fontFamily: "var(--font-lato), sans-serif",
@@ -110,7 +111,7 @@ export default function Impact() {
           Three columns: 40% | 19.333% spacer | 40%
           Each card: arrow-top class + border-top 1px #90BEB5
       ═══════════════════════════════════════════════ */}
-      <section style={{ backgroundColor: "#1B2F36", padding: "4rem 0 10rem" }}>
+      <section className="section-pad" style={{ backgroundColor: "#1B2F36", padding: "4rem 0 10rem" }}>
         <div
           style={{
             maxWidth: "960px",
@@ -121,7 +122,7 @@ export default function Impact() {
           }}
         >
           {/* Left column: Environment + Sustainability stacked */}
-          <div style={{ flex: "0 0 40%", maxWidth: "40%", paddingTop: "35px" }}>
+          <div className="impact-cards-col" style={{ flex: "0 0 40%", maxWidth: "40%", paddingTop: "35px" }}>
             {/* Environment card */}
             <div className="arrow-top" style={{ borderTop: "1px solid #90BEB5", paddingTop: "35px" }}>
               <h4
@@ -237,10 +238,10 @@ export default function Impact() {
           </div>
 
           {/* Middle spacer */}
-          <div style={{ flex: "0 0 19.333%", maxWidth: "19.333%" }} />
+          <div className="impact-spacer" style={{ flex: "0 0 19.333%", maxWidth: "19.333%" }} />
 
           {/* Right column: Food Security — vertically centered */}
-          <div style={{ flex: "0 0 40%", maxWidth: "40%", display: "flex", alignItems: "center" }}>
+          <div className="impact-cards-col" style={{ flex: "0 0 40%", maxWidth: "40%", display: "flex", alignItems: "center" }}>
             <div className="arrow-top" style={{ borderTop: "1px solid #90BEB5", paddingTop: "35px", width: "100%" }}>
               <h4
                 style={{

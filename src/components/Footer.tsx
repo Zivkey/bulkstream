@@ -44,6 +44,7 @@ export default function Footer() {
       />
 
       <div
+        className="inner-wrap"
         style={{
           maxWidth: "960px",
           margin: "0 auto",

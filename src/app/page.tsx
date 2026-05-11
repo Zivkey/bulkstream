@@ -26,7 +26,7 @@ export default function Home() {
         }}
       >
         {/* Background photo */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <div className="hero-bg" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <Image
             src="/images/hero.jpg"
             alt="Bulkstream port terminal"
@@ -50,6 +50,7 @@ export default function Home() {
 
         {/* Hero content */}
         <div
+          className="inner-wrap"
           style={{
             position: "relative",
             zIndex: 2,
@@ -83,6 +84,7 @@ export default function Home() {
           Two columns: left text (50%), right image (50%)
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           minHeight: "75vh",
@@ -104,6 +106,7 @@ export default function Home() {
         >
           {/* Left: text — padding-right 3rem */}
           <div
+            className="delivering-text"
             style={{
               flex: "0 0 50%",
               maxWidth: "50%",
@@ -148,6 +151,7 @@ export default function Home() {
 
           {/* Right: Africa map image */}
           <div
+            className="delivering-image"
             style={{
               flex: "0 0 50%",
               maxWidth: "50%",
@@ -173,6 +177,7 @@ export default function Home() {
           Two columns: left image (50%), right text with left border (50%)
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#F0EFEA",
           minHeight: "70vh",
@@ -260,6 +265,7 @@ export default function Home() {
           bg: #1B2F36, padding: 10rem 0 4rem
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "10rem 40px 4rem",
@@ -285,6 +291,7 @@ export default function Home() {
           Each card has image then border-top 1px #90BEB5 + content
       ═══════════════════════════════════════════════ */}
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#1B2F36",
           padding: "0 40px 10rem",

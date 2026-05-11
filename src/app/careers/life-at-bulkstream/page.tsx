@@ -55,6 +55,7 @@ export default function LifeAtBulkstream() {
       heroPadding="6rem 0"
     >
       <section
+        className="section-pad"
         style={{
           backgroundColor: "#FFFFFF",
           padding: "7em 0",
