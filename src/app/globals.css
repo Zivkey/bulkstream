@@ -1,26 +1,241 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #1B2F36;
+  --color-secondary: #90BEB5;
+  --color-light-bg: #F0EFEA;
+  --color-hover: #C8D5DC;
+  --font-heading: "Red Hat Display", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-nav: "Poppins", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1B2F36;
+  color: #FFFFFF;
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+a {
+  color: #90BEB5;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Red Hat Display", sans-serif;
+  font-weight: 600;
+  margin: 0;
+}
+
+h2 { font-size: 36px; }
+h3 { font-size: 28px; }
+h4 { font-size: 22px; }
+
+p {
+  margin: 0;
+}
+
+/* Desktop nav hidden on mobile, hamburger hidden on desktop */
+.desktop-nav { display: flex; }
+.mobile-toggle { display: none; }
+
+@media (max-width: 767px) {
+  .desktop-nav { display: none !important; }
+  .mobile-toggle { display: block !important; }
+}
+
+/* Nav dropdown — show on hover */
+.nav-dropdown {
+  display: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.nav-item:hover .nav-dropdown {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reusable accent link */
+.accent-link {
+  color: #90BEB5;
+  font-family: "Lato", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  transition: opacity 0.2s;
+  text-decoration: none;
+}
+.accent-link:hover {
+  opacity: 0.75;
+}
+
+/* Arrow decorations (from original custom CSS) */
+.arrow-right {
+  position: relative;
+}
+.arrow-right::after {
+  content: '';
+  height: 20px;
+  width: 20px;
+  position: absolute;
+  background-color: #F0EFEA;
+  top: 20vh;
+  left: -9px;
+  border-top: #1B2F36 solid 1px;
+  border-left: #1B2F36 solid 1px;
+  transform: rotate(135deg);
+  z-index: 1;
+}
+
+.arrow-top {
+  position: relative;
+}
+.arrow-top::after {
+  content: '';
+  height: 20px;
+  width: 20px;
+  position: absolute;
+  background-color: #1B2F36;
+  top: -10px;
+  left: 12%;
+  border-top: #90BEB5 solid 1px;
+  border-left: #90BEB5 solid 1px;
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.arrow-down {
+  position: relative;
+}
+.arrow-down::after {
+  content: '';
+  height: 20px;
+  width: 20px;
+  position: absolute;
+  background-color: #1B2F36;
+  top: -10px;
+  left: 46%;
+  border-top: #90BEB5 solid 1px;
+  border-left: #90BEB5 solid 1px;
+  transform: rotate(-135deg);
+  z-index: 1;
+}
+
+/* Services grid */
+.services-grid {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Footer column classes for responsive */
+.footer-left {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-right: 20%;
+}
+.footer-nav-col {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* Life at Bulkstream / Thought Leaders post grid */
+.life-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+@media (max-width: 1024px) {
+  .life-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 767px) {
+  .life-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-grid {
+    flex-direction: column !important;
+  }
+  .services-card {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  .services-spacer {
+    display: none;
+  }
+  .supply-chain-image {
+    padding-right: 0 !important;
+    margin-bottom: 24px;
+  }
+  .supply-chain-text {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+  .delivering-image {
+    order: -1;
+  }
+  .footer-left {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    margin-bottom: 40px;
+  }
+  .footer-nav-col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+  .contacts-grid {
+    flex-direction: column !important;
+  }
+  .contacts-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 40px 0 !important;
+  }
+  .about-two-col {
+    flex-direction: column !important;
+  }
+  .about-two-col > div {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+  }
+  .hero-h1 {
+    font-size: 54px !important;
+    line-height: 58px !important;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 768px) {
+  .footer-left {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 35% !important;
+    margin-bottom: 40px;
+  }
+  .footer-nav-col {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+  }
 }
